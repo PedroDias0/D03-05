@@ -25,6 +25,13 @@ class Matrix
 
         double[,] C = Matrix_Read();
         Matrix_Print("C =", C);
+
+
+        Console.Write("Introduza o valor do escalar: ");
+        double scalar = double.Parse(Console.ReadLine()!);
+
+        double[,] D = Matrix_Scalar_Mult(C, scalar);
+        Matrix_Print("Resultado da multiplicação por escalar:", D);
     }
 
     // ========================================
@@ -85,6 +92,21 @@ class Matrix
         }
 
         return M;
+    }
+
+    static double[,] Matrix_Scalar_Mult(double[,] M, double scalar)
+    {
+        double[,] result = new double[M.GetLength(0), M.GetLength(1)];
+
+        for (int l = 0; l < M.GetLength(0); l++)
+        {
+            for (int c = 0; c < M.GetLength(1); c++)
+            {
+                result[l, c] = M[l, c] * scalar;
+            }
+        }
+
+        return result;
     }
 
 
