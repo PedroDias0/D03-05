@@ -16,24 +16,26 @@ class Matrix
 
         Matrix_Print("A =", A);
         Matrix_Print("B =", B);
-
+         
+        // matriz determiante 
         double result = Matrix_Determinant_2x2(A);
         Console.WriteLine($"O Determinante de A é {result}.");
 
         result = Matrix_Determinant_2x2(M);
         Console.WriteLine($"O Determinante de B é {result}.");
 
+        // matriz read 
         double[,] C = Matrix_Read();
         Matrix_Print("C =", C);
 
-
+        // Matriz scalar 
         Console.Write("Introduza o valor do escalar: ");
         double scalar = double.Parse(Console.ReadLine()!);
 
         double[,] D = Matrix_Scalar_Mult(C, scalar);
         Matrix_Print("Resultado da multiplicação por escalar:", D);
 
-
+        // matrix read
         Console.WriteLine("Introduza a segunda matriz:");
         double[,] E = Matrix_Read();
 
@@ -44,6 +46,7 @@ class Matrix
             Matrix_Print("Resultado da soma das matrizes:", F);
         }
 
+        // matrix subtract 
         double[,]? G = Matrix_Subtract(C, E);
 
         if (G != null)
@@ -51,8 +54,21 @@ class Matrix
             Matrix_Print("Resultado da subtração das matrizes:", G);
         }
 
+         // Matrix Trace
         double trace = Matrix_Trace(C);
         Console.WriteLine($"O traço da matriz C é {trace}.");
+
+        Console.Write("Introduza a dimensão da matriz identidade: ");
+
+        // Matrix Identity
+        int n = int.Parse(Console.ReadLine()!);
+
+        double[,]? H = Matrix_Identity(n);
+
+        if (H != null)
+        {
+            Matrix_Print("Matriz identidade:", H);
+        }
 
     }
 
@@ -192,6 +208,25 @@ class Matrix
         }
 
         return sum;
+    }
+
+
+    static double[,]? Matrix_Identity(int n)
+    {
+        if (n <= 0)
+        {
+            Console.WriteLine("ERRO: A dimensão tem de ser positiva.");
+            return null;
+        }
+
+        double[,] result = new double[n, n];
+
+        for (int l = 0; l < n; l++)
+        {
+            result[l, l] = 1;
+        }
+
+        return result;
     }
 
 }
