@@ -32,6 +32,28 @@ class Matrix
 
         double[,] D = Matrix_Scalar_Mult(C, scalar);
         Matrix_Print("Resultado da multiplicação por escalar:", D);
+
+
+        Console.WriteLine("Introduza a segunda matriz:");
+        double[,] E = Matrix_Read();
+
+        double[,]? F = Matrix_Add(C, E);
+
+        if (F != null)
+        {
+            Matrix_Print("Resultado da soma das matrizes:", F);
+        }
+
+        double[,]? G = Matrix_Subtract(C, E);
+
+        if (G != null)
+        {
+            Matrix_Print("Resultado da subtração das matrizes:", G);
+        }
+
+        double trace = Matrix_Trace(C);
+        Console.WriteLine($"O traço da matriz C é {trace}.");
+
     }
 
     // ========================================
@@ -109,5 +131,67 @@ class Matrix
         return result;
     }
 
+
+    static double[,]? Matrix_Add(double[,] A, double[,] B)
+    {
+        if (A.GetLength(0) != B.GetLength(0) ||
+            A.GetLength(1) != B.GetLength(1))
+        {
+            Console.WriteLine("ERRO: As matrizes têm de ter as mesmas dimensões.");
+            return null;
+        }
+
+        double[,] result = new double[A.GetLength(0), A.GetLength(1)];
+
+        for (int l = 0; l < A.GetLength(0); l++)
+        {
+            for (int c = 0; c < A.GetLength(1); c++)
+            {
+                result[l, c] = A[l, c] + B[l, c];
+            }
+        }
+
+        return result;
+    }
+
+    static double[,]? Matrix_Subtract(double[,] A, double[,] B)
+    {
+        if (A.GetLength(0) != B.GetLength(0) ||
+            A.GetLength(1) != B.GetLength(1))
+        {
+            Console.WriteLine("ERRO: As matrizes têm de ter as mesmas dimensões.");
+            return null;
+        }
+
+        double[,] result = new double[A.GetLength(0), A.GetLength(1)];
+
+        for (int l = 0; l < A.GetLength(0); l++)
+        {
+            for (int c = 0; c < A.GetLength(1); c++)
+            {
+                result[l, c] = A[l, c] - B[l, c];
+            }
+        }
+
+        return result;
+    }
+
+    static double Matrix_Trace(double[,] M)
+    {
+        if (M.GetLength(0) != M.GetLength(1))
+        {
+            Console.WriteLine("ERRO: A matriz tem de ser quadrada.");
+            return 0;
+        }
+
+        double sum = 0;
+
+        for (int l = 0; l < M.GetLength(0); l++)
+        {
+            sum += M[l, l];
+        }
+
+        return sum;
+    }
 
 }
